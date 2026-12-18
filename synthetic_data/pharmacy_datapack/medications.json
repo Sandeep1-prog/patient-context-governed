@@ -1,0 +1,57 @@
+{
+  "patient_id": "SYNTH-PAT-8042",
+  "record_type": "pharmacy_medication_profile",
+  "synthetic": true,
+  "active_and_discharge_medications": [
+    {
+      "rx_id": "RX-901",
+      "medication": "Metformin HCl",
+      "dose": "1000 mg",
+      "frequency": "Twice daily (BID)",
+      "route": "Oral",
+      "status": "Continued at discharge",
+      "prescriber": "Discharge Medication List"
+    },
+    {
+      "rx_id": "RX-902",
+      "medication": "Furosemide",
+      "dose": "40 mg",
+      "frequency": "Once daily",
+      "route": "Oral",
+      "status": "New / Increased at discharge",
+      "prescriber": "Dr. Elena Vance, MD"
+    },
+    {
+      "rx_id": "RX-903",
+      "medication": "Apixaban",
+      "dose": "5 mg",
+      "frequency": "Twice daily (BID)",
+      "route": "Oral",
+      "status": "Continued at discharge",
+      "prescriber": "Outpatient Cardiology"
+    },
+    {
+      "rx_id": "RX-904",
+      "medication": "Metoprolol Succinate",
+      "dose": "50 mg",
+      "frequency": "Once daily",
+      "route": "Oral",
+      "status": "Continued at discharge",
+      "prescriber": "Outpatient Cardiology"
+    },
+    {
+      "rx_id": "OTC-101",
+      "medication": "Ibuprofen (NSAID)",
+      "dose": "400 mg",
+      "frequency": "As needed (PRN) for knee pain",
+      "route": "Oral",
+      "status": "Patient-reported home OTC",
+      "prescriber": "Over-the-counter"
+    }
+  ],
+  "pending_pharmacy_clarifications": [
+    {
+      "note": "Pharmacy awaiting latest renal function (eGFR) from clinical team before dispensing 30-day refills."
+    }
+  ]
+}

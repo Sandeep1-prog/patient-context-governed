@@ -1,0 +1,34 @@
+{
+  "patient_id": "SYNTH-PAT-8042",
+  "record_type": "billing_and_prior_auth",
+  "synthetic": true,
+  "coverage": {
+    "payer": "Medicare Advantage - Demo Plan A",
+    "member_id": "SYNTH-MED-77412",
+    "plan_status": "Active"
+  },
+  "encounter_claim": {
+    "claim_id": "CLM-2026-44910",
+    "service_dates": "2026-12-08 to 2026-12-13",
+    "icd10_codes": [
+      { "code": "I50.9", "description": "Heart failure, unspecified" },
+      { "code": "N17.9", "description": "Acute kidney failure, unspecified" },
+      { "code": "E11.9", "description": "Type 2 diabetes mellitus without complications" },
+      { "code": "I48.91", "description": "Unspecified atrial fibrillation" }
+    ],
+    "cpt_codes": [
+      { "code": "99239", "description": "Hospital discharge day management, >30 minutes" },
+      { "code": "99495", "description": "Transitional care management (TCM), moderate complexity, 14-day follow-up" }
+    ],
+    "billed_amount_usd": 14820.00,
+    "claim_status": "Pending Transitional Care Management (TCM) documentation"
+  },
+  "prior_authorizations": [
+    {
+      "auth_id": "PA-8821",
+      "service": "Outpatient Transitional Care Management (CPT 99495)",
+      "status": "Approved",
+      "valid_until": "2027-01-13"
+    }
+  ]
+}

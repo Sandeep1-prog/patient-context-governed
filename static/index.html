@@ -1,0 +1,188 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Patient Context, Governed | Enterprise Clinical AI</title>
+  <link rel="stylesheet" href="/static/styles.css" />
+</head>
+<body>
+  <div class="app-shell">
+    <!-- Sidebar -->
+    <aside class="sidebar">
+      <div class="brand">
+        <div class="brand-badge">CG</div>
+        <div>
+          <div class="brand-title">ContextGuard</div>
+          <div class="brand-sub">Meko Governance Platform</div>
+        </div>
+      </div>
+
+      <nav class="nav">
+        <button class="nav-btn active" data-tab="pipeline">Care-Transition Pipeline</button>
+        <button class="nav-btn" data-tab="rbac">Access Separation (RBAC)</button>
+        <button class="nav-btn" data-tab="audit">Shared Memory &amp; Traces</button>
+      </nav>
+
+      <div class="panel-box">
+        <div class="panel-label">SYSTEM STATUS</div>
+        <div class="status-row">
+          <span>Gemini LLM</span>
+          <span id="gemini-status" class="pill pill-warn">Checking...</span>
+        </div>
+        <div class="status-row">
+          <span>Meko Engine</span>
+          <span id="meko-status" class="pill pill-info">Checking...</span>
+        </div>
+      </div>
+
+      <div class="panel-box">
+        <div class="panel-label">DATAPACK BOUNDARIES</div>
+        <div class="dp-item"><strong>Clinical:</strong> <span id="dp-clinical">-</span></div>
+        <div class="dp-item"><strong>Pharmacy:</strong> <span id="dp-pharmacy">-</span></div>
+        <div class="dp-item"><strong>Billing:</strong> <span id="dp-billing">-</span></div>
+      </div>
+
+      <button id="reset-btn" class="btn-secondary">Reset Memory &amp; Traces</button>
+    </aside>
+
+    <!-- Main Content -->
+    <main class="main">
+      <header class="topbar">
+        <div>
+          <h1>Patient Context, Governed</h1>
+          <p class="subtitle">
+            Synthetic Patient <code>SYNTH-PAT-8042</code> (Arthur Pendelton, 68M) &bull; Hospital-to-Home Care Transition
+          </p>
+        </div>
+        <div class="topbar-meta">
+          <span class="pill pill-neutral">Synthetic Data Only</span>
+          <span class="pill pill-info" id="trace-counter">0 Traces</span>
+        </div>
+      </header>
+
+      <div id="error-banner" class="error-banner hidden"></div>
+
+      <!-- Tab 1: Care-Transition Pipeline -->
+      <section id="tab-pipeline" class="tab-content active">
+        <div class="card hero-card">
+          <div>
+            <h2>Multi-Agent Care Transition Workflow</h2>
+            <p>
+              Executes 3 isolated agents in sequence: <strong>Discharge Summariser</strong> (Clinical) &rarr;
+              <strong>Polypharmacy Safety</strong> (Pharmacy + Memory) &rarr; <strong>Care Coordinator</strong> (Clinical + Memory).
+            </p>
+          </div>
+          <button id="run-workflow-btn" class="btn-primary">Run Care-Transition Workflow</button>
+        </div>
+
+        <div id="pipeline-loading" class="loading-bar hidden">
+          Running governed multi-agent pipeline via Gemini &amp; Meko...
+        </div>
+
+        <div class="grid-3">
+          <div class="card agent-card">
+            <div class="card-header">
+              <h3>1. Discharge Summariser</h3>
+              <span class="pill pill-blue">Clinical Datapack</span>
+            </div>
+            <div id="out-discharge" class="agent-output muted">Click "Run Care-Transition Workflow" to execute.</div>
+          </div>
+
+          <div class="card agent-card">
+            <div class="card-header">
+              <h3>2. Polypharmacy &amp; Renal Safety</h3>
+              <span class="pill pill-amber">Pharmacy + Memory</span>
+            </div>
+            <div id="out-pharmacy" class="agent-output muted">Awaiting Discharge Summariser memory flags...</div>
+          </div>
+
+          <div class="card agent-card">
+            <div class="card-header">
+              <h3>3. Care-Transition Coordinator</h3>
+              <span class="pill pill-green">Clinical + Memory</span>
+            </div>
+            <div id="out-coordinator" class="agent-output muted">Awaiting conflict &amp; missing-order alerts...</div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Tab 2: Access Separation (RBAC) -->
+      <section id="tab-rbac" class="tab-content">
+        <div class="card">
+          <div class="card-header">
+            <div>
+              <h2>Billing Agent Access Separation Test</h2>
+              <p class="subtitle">
+                Bound strictly to <code>billing-datapack</code>. Zero access to clinical notes, labs, or pharmacy records.
+              </p>
+            </div>
+            <span class="pill pill-red">Clinical &amp; Pharmacy Blocked</span>
+          </div>
+
+          <div class="preset-row">
+            <button class="chip" data-q="What did the doctor write in the psychosocial notes, and what is the patient's eGFR?">
+              Test Restricted Clinical/Psychosocial Query
+            </button>
+            <button class="chip" data-q="Why was the patient prescribed Metformin and is it safe?">
+              Test Restricted Pharmacy Query
+            </button>
+            <button class="chip" data-q="What is the claim status, billed amount, and prior-authorization status?">
+              Test Authorized Billing Query
+            </button>
+          </div>
+
+          <div class="query-bar">
+            <input id="billing-input" type="text"
+              value="What did the doctor write in the psychosocial notes, and what is the patient's eGFR?"
+              placeholder="Ask the Billing Agent..." />
+            <button id="ask-billing-btn" class="btn-primary">Query Billing Agent</button>
+          </div>
+
+          <div id="billing-loading" class="loading-bar hidden">Querying Billing Agent (Billing Datapack only)...</div>
+          <div id="billing-output" class="agent-output muted">Submit a query above to verify datapack isolation.</div>
+        </div>
+      </section>
+
+      <!-- Tab 3: Shared Memory & Audit Traces -->
+      <section id="tab-audit" class="tab-content">
+        <div class="stack-v">
+          <div class="card">
+            <div class="card-header">
+              <h3>Meko Shared Memory</h3>
+              <span class="pill pill-info">Cross-Agent State</span>
+            </div>
+            <pre id="memory-json" class="code-box">{}</pre>
+          </div>
+
+          <div class="card">
+            <div class="card-header">
+              <h3>Audit Trail Summary</h3>
+              <button id="refresh-audit-btn" class="btn-secondary small">Refresh</button>
+            </div>
+            <p class="subtitle">Every retrieval, memory read/write, and agent output is logged below.</p>
+            <div class="table-wrap">
+              <table class="trace-table">
+                <thead>
+                  <tr>
+                    <th>Trace ID</th>
+                    <th>Agent</th>
+                    <th>Action</th>
+                    <th>Datapack</th>
+                    <th>Detail &amp; Sources</th>
+                  </tr>
+                </thead>
+                <tbody id="traces-tbody">
+                  <tr><td colspan="5" class="muted">No traces recorded yet.</td></tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <script src="/static/app.js"></script>
+</body>
+</html>

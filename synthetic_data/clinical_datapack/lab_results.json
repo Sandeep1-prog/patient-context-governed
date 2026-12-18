@@ -1,0 +1,44 @@
+{
+  "patient_id": "SYNTH-PAT-8042",
+  "record_type": "inpatient_and_discharge_labs",
+  "synthetic": true,
+  "lab_panels": [
+    {
+      "panel_name": "Basic Metabolic Panel (BMP) - Admission",
+      "collected_at": "2026-12-08T09:15:00Z",
+      "results": {
+        "sodium_mmol_L": 136,
+        "potassium_mmol_L": 4.6,
+        "bun_mg_dL": 29,
+        "creatinine_mg_dL": 1.6,
+        "egfr_mL_min_1_73m2": 44,
+        "glucose_mg_dL": 168
+      }
+    },
+    {
+      "panel_name": "Basic Metabolic Panel (BMP) - Discharge",
+      "collected_at": "2026-12-13T06:30:00Z",
+      "results": {
+        "sodium_mmol_L": 135,
+        "potassium_mmol_L": 4.9,
+        "bun_mg_dL": 41,
+        "creatinine_mg_dL": 2.3,
+        "egfr_mL_min_1_73m2": 28,
+        "glucose_mg_dL": 154
+      },
+      "flags": [
+        "CRITICAL_TREND: eGFR dropped from 44 to 28 mL/min/1.73m2 (CKD Stage 4 range)",
+        "BORDERLINE_HIGH: Potassium 4.9 mmol/L on loop diuretic"
+      ]
+    },
+    {
+      "panel_name": "Cardiac & Glycemic Markers",
+      "collected_at": "2026-12-08T09:15:00Z",
+      "results": {
+        "bnp_pg_mL": 890,
+        "hba1c_percent": 7.4
+      }
+    }
+  ],
+  "scheduled_post_discharge_labs": []
+}
